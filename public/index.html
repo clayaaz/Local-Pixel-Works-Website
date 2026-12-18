@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Pixel Works — Web design for small businesses</title>
+    <link rel="stylesheet" href="assets/css/home.css" />
+    <link rel="stylesheet" href="assets/css/interactions.css" />
+  </head>
+  <body>
+    <header id="top">
+      <a class="brand" href="#top">
+        <span class="pin"></span>
+        Local Pixel Works
+      </a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#work">Our work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <button class="btn" data-quote>Let's talk</button>
+      <button id="menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="sky">
+          <canvas
+            width="400"
+            height="176"
+            aria-label="Pixel art of a purple LPW shop with a striped awning and potted plants"
+          ></canvas>
+        </div>
+        <section class="intro">
+          <h1>
+            Small businesses.
+            <br />
+            <em>
+              Big digital
+              <br />
+              presence.
+            </em>
+          </h1>
+          <p>
+            We design and build custom websites that help local businesses get found and win
+            more customers.
+          </p>
+          <div class="actions">
+            <button class="btn" data-quote>Get a quote</button>
+            <a class="btn alt" href="#work">View our work</a>
+          </div>
+        </section>
+      </div>
+      <section id="services">
+        <div class="label">Our services</div>
+        <h2>What we do</h2>
+        <div class="grid">
+          <article>
+            <div class="icon" style="color: #6242ee">&lt;/&gt;</div>
+            <h3>Web design & development</h3>
+            <p>
+              Show customers what you do, where to find you and how to get in touch on any
+              device.
+            </p>
+          </article>
+          <article>
+            <div class="icon" style="color: #127655">▥</div>
+            <h3>Online stores</h3>
+            <p>
+              Bring your products online with a searchable catalog, easy checkout and order
+              tracking.
+            </p>
+          </article>
+          <article>
+            <div class="icon" style="color: #bc5b19">⚙︎</div>
+            <h3>Business automation</h3>
+            <p>
+              Connect booking calendars, inquiry forms and email reminders to cut down on
+              admin work.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Portfolio: replace the three PNG files in assets/images/projects/ -->
+      <section id="work">
+        <div class="label">Our work</div>
+        <div class="line">
+          <h2>Concept projects</h2>
+          <p>Each demo opens in a new tab.</p>
+        </div>
+        <div class="grid">
+          <a class="work" href="demos/restaurant.html" target="_blank" rel="noopener">
+            <div class="cover">
+              <img
+                src="assets/images/projects/restaurant.png"
+                alt="Ember &amp; Oak"
+                width="1060"
+                height="950"
+                loading="lazy"
+              />
+            </div>
+            <h3>Restaurant</h3>
+            Open demo
+          </a>
+          <a class="work" href="demos/market.html" target="_blank" rel="noopener">
+            <div class="cover">
+              <img
+                src="assets/images/projects/market.png"
+                alt="Fieldday"
+                width="1060"
+                height="950"
+                loading="lazy"
+              />
+            </div>
+            <h3>Fresh market</h3>
+            Open demo
+          </a>
+          <a class="work" href="demos/bakery.html" target="_blank" rel="noopener">
+            <div class="cover">
+              <img
+                src="assets/images/projects/bakery.png"
+                alt="Butterfold"
+                width="1060"
+                height="950"
+                loading="lazy"
+              />
+            </div>
+            <h3>Bakery</h3>
+            Open demo
+          </a>
+        </div>
+      </section>
+
+      <!-- Package descriptions and prices -->
+      <section id="pricing">
+        <div class="label">Pricing in USD</div>
+        <h2>Website packages</h2>
+        <div class="grid">
+          <article>
+            <h3>Starter</h3>
+            <strong>$250</strong>
+            <ul>
+              <li>We design and build your website.</li>
+              <li>You receive the site files.</li>
+              <li>You arrange hosting and your domain.</li>
+            </ul>
+            <button class="btn" data-quote="Starter">Choose Starter</button>
+          </article>
+          <article>
+            <h3>Business</h3>
+            <strong>$300–$350</strong>
+            <ul>
+              <li>We design and build your website.</li>
+              <li>We host the website for you.</li>
+              <li>We connect the domain you already own.</li>
+            </ul>
+            <button class="btn" data-quote="Business">Choose Business</button>
+          </article>
+          <article>
+            <h3>Premium</h3>
+            <strong>$500+</strong>
+            <ul>
+              <li>We design, build and host your website.</li>
+              <li>We purchase your domain for you.</li>
+              <li>We maintain your site for six months.</li>
+            </ul>
+            <button class="btn" data-quote="Premium">Choose Premium</button>
+          </article>
+        </div>
+        <p class="note">
+          We confirm the hosting term, renewal costs and any extras in your quote.
+        </p>
+      </section>
+
+      <!-- Frequently asked questions -->
+      <section id="faq">
+        <div class="label">FAQs</div>
+        <h2>Common questions</h2>
+        <details>
+          <summary>What should I include in my request?</summary>
+          <p>
+            Tell us what you sell, who your customers are and what you want them to do on
+            your site. A logo, product list or sample menu can help us plan the design.
+          </p>
+        </details>
+        <details>
+          <summary>Can I use my existing domain?</summary>
+          <p>
+            Yes. Choose Business for hosting on your own domain, or Starter to manage the
+            hosting yourself.
+          </p>
+        </details>
+        <details>
+          <summary>What happens after six months?</summary>
+          <p>
+            Premium includes six months of maintenance. We can quote ongoing maintenance
+            separately. Hosting and domain renewal dates are listed in your quote.
+          </p>
+        </details>
+      </section>
+      <section class="line">
+        <h2>Tell us about your business.</h2>
+        <button class="btn" data-quote>Get a quote</button>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#top">
+        <span class="pin"></span>
+        Local Pixel Works
+      </a>
+      <a href="#top">Back to top</a>
+    </footer>
+    <dialog aria-labelledby="heading">
+      <button id="close" aria-label="Close">&times;</button>
+      <div id="content">
+        <h2 id="heading">Get a quote</h2>
+        <form>
+          <label>
+            Package
+            <select name="plan">
+              <option>Starter</option>
+              <option>Business</option>
+              <option>Premium</option>
+              <option>Help me choose</option>
+            </select>
+          </label>
+          <div class="pair">
+            <label>
+              Your name
+              <input required autocomplete="name" name="name" maxlength="100" />
+            </label>
+            <label>
+              Business name
+              <input required autocomplete="organization" name="business" maxlength="120" />
+            </label>
+            <label>
+              Email
+              <input
+                type="email"
+                required
+                autocomplete="email"
+                name="email"
+                maxlength="254"
+              />
+            </label>
+            <label>
+              Phone number
+              <input
+                required
+                type="tel"
+                autocomplete="tel"
+                name="phone"
+                minlength="7"
+                maxlength="30"
+                pattern="(?:[^0-9]*[0-9]){7,}[^0-9]*"
+                title="Please include your phone number and country code"
+              />
+            </label>
+          </div>
+          <label>
+            Detailed request
+            <textarea
+              required
+              name="request"
+              rows="4"
+              maxlength="5000"
+              placeholder="Tell us about your goals, pages, features and timeline."
+            ></textarea>
+          </label>
+          <label>
+            Business documents (optional)
+            <input
+              id="upload"
+              type="file"
+              multiple
+              accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp"
+              aria-describedby="limits"
+            />
+          </label>
+          <div id="files"></div>
+          <small id="limits">
+            PDF, DOCX, TXT, JPG, PNG or WebP. Up to 5 files, 10 MB total. Leave out
+            passwords and sensitive records.
+          </small>
+          <p id="help"></p>
+          <button class="btn" id="submit">Send request</button>
+          <div id="status" role="status"></div>
+        </form>
+        <div id="done" hidden>
+          <h3>Request accepted for sending</h3>
+          <p id="receipt"></p>
+        </div>
+      </div>
+    </dialog>
+    <script src="assets/js/storefront.js"></script>
+    <script src="assets/js/inquiry.js"></script>
+  </body>
+</html>

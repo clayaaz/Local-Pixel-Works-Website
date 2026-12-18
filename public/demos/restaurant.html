@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ember &amp; Oak | Dinner menu</title>
+    <link rel="stylesheet" href="../assets/css/demos.css" />
+  </head>
+  <body class="restaurant">
+    <header id="top">
+      <a class="logo" href="#top">Ember &amp; Oak</a>
+      <nav>
+        <a href="#shop">Dinner menu</a>
+        <a href="#story">Our kitchen</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="tools">
+        <button class="btn action">Reserve a table</button>
+        <button class="toggle" aria-label="Navigation" aria-expanded="false">☰</button>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div
+          role="img"
+          aria-label="Steakhouse dining room"
+          class="photo"
+          style="--x: 0%; --y: 0%"
+        ></div>
+        <div class="center">
+          <span class="tag">Oak-fired steakhouse &nbsp; / &nbsp; Portland, OR</span>
+          <h1>
+            Ember
+            <i>&amp;</i>
+            Oak
+          </h1>
+          <div class="controls">
+            <button class="btn action">Reserve a table</button>
+            <a class="btn outline" href="#shop">Dinner menu</a>
+          </div>
+        </div>
+      </div>
+      <section id="shop" class="split">
+        <div
+          role="img"
+          aria-label="Charred ribeye with rosemary"
+          class="photo"
+          style="--x: 50%; --y: 0%"
+        ></div>
+        <div>
+          <small class="tag">From the wood grill</small>
+          <h2>Dinner menu</h2>
+          <div class="tabs">
+            <button aria-pressed="true">Mains</button>
+            <button aria-pressed="false">Sides</button>
+            <button aria-pressed="false">Desserts</button>
+          </div>
+          <div id="items" class="list"></div>
+        </div>
+      </section>
+      <section id="story" class="story split">
+        <div class="copy">
+          <span class="tag">Our kitchen</span>
+          <h2>A kitchen built around fire.</h2>
+          <p>
+            The oak goes on before lunch. By dinner, the coals are ready for thick cuts of
+            ribeye, whole trout and whatever vegetables arrived that morning. Ask for a seat
+            by the open kitchen.
+          </p>
+          <button class="btn action">Reserve a table</button>
+        </div>
+        <div
+          role="img"
+          aria-label="Grilled asparagus"
+          class="photo"
+          style="--x: 100%; --y: 0%"
+        ></div>
+      </section>
+      <section id="visit" class="visit">
+        <h2>Join us</h2>
+        <div>
+          <h3>Ember &amp; Oak</h3>
+          <p>
+            82 Alder Lane
+            <br />
+            Portland, OR
+          </p>
+        </div>
+        <div class="hours">
+          <h3>Dinner hours</h3>
+          Daily &nbsp; 5 pm – 10 pm
+          <br />
+          Last seating at 9 pm
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#top">Back to top</a>
+      <p>Local Pixel Works portfolio demo · Fictional business and location</p>
+    </footer>
+    <button class="float btn action" hidden>View basket</button>
+    <dialog aria-labelledby="heading">
+      <button class="close" aria-label="Close">×</button>
+      <div id="panel"></div>
+    </dialog>
+    <script src="../assets/data/restaurant.js"></script>
+    <script src="../assets/js/demos.js"></script>
+  </body>
+</html>

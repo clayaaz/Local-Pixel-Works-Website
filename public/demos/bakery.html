@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Butterfold | Bake list</title>
+    <link rel="stylesheet" href="../assets/css/demos.css" />
+  </head>
+  <body class="bakery">
+    <header id="top">
+      <a class="logo" href="#top">Butterfold</a>
+      <nav>
+        <a href="#shop">Bake list</a>
+        <a href="#story">Our bakery</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="tools">
+        <button class="btn action">Basket (0)</button>
+        <button class="toggle" aria-label="Navigation" aria-expanded="false">☰</button>
+      </div>
+    </header>
+    <main>
+      <section class="intro split">
+        <div
+          role="img"
+          aria-label="Butter croissants"
+          class="photo"
+          style="--x: 0%; --y: 100%"
+        ></div>
+        <div class="copy">
+          <span class="tag">Butterfold &nbsp; · &nbsp; Neighborhood bakery</span>
+          <h1>
+            Slow mornings,
+            <br />
+            <i>warm bread.</i>
+          </h1>
+          <p>
+            Flaky croissants and naturally leavened loaves, baked in small batches on Willow
+            Street.
+          </p>
+          <a class="btn" href="#shop">Preorder for tomorrow</a>
+        </div>
+      </section>
+      <section id="shop" class="">
+        <h2>Fresh from the oven</h2>
+        <div class="tabs">
+          <button aria-pressed="true">Everything</button>
+          <button aria-pressed="false">Pastries</button>
+          <button aria-pressed="false">Bread</button>
+          <button aria-pressed="false">Bundles</button>
+        </div>
+        <div id="items" class="cards"></div>
+      </section>
+      <section id="story" class="story split">
+        <div class="copy">
+          <span class="tag">Our bakery</span>
+          <h2>The first loaf at seven.</h2>
+          <p>
+            We mix the dough a day ahead, shape each loaf by hand and bake before the
+            neighborhood wakes up. Stop by for the first batch or reserve a box for the next
+            morning.
+          </p>
+          <a id="shortcut" class="btn" href="#shop">See the bake list</a>
+        </div>
+        <div
+          role="img"
+          aria-label="Bakery counter"
+          class="photo"
+          style="--x: 100%; --y: 100%"
+        ></div>
+      </section>
+      <section id="visit" class="visit">
+        <h2>Come by</h2>
+        <div>
+          <h3>Butterfold</h3>
+          <p>
+            24 Willow Street
+            <br />
+            Portland, OR
+          </p>
+        </div>
+        <div class="hours">
+          <h3>Bakery hours</h3>
+          Daily &nbsp; 7 am – 2 pm
+          <br />
+          Preorder pickup from 8 am to noon
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#top">Back to top</a>
+      <p>Local Pixel Works portfolio demo · Fictional business and location</p>
+    </footer>
+    <button class="float btn action" hidden>View basket</button>
+    <dialog aria-labelledby="heading">
+      <button class="close" aria-label="Close">×</button>
+      <div id="panel"></div>
+    </dialog>
+    <script src="../assets/data/bakery.js"></script>
+    <script src="../assets/js/demos.js"></script>
+  </body>
+</html>

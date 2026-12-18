@@ -1,0 +1,706 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 32px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    17px/1.55 Arial,
+    sans-serif;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.restaurant {
+  --paper: #161614;
+  --ink: #fff6e4;
+  --accent: #dfb77c;
+  --button: #241609;
+  --radius: 0px;
+  --panel: #201f1b;
+}
+.market {
+  --paper: #f9f9ed;
+  --ink: #103e27;
+  --accent: #125533;
+  --button: #fff;
+  --radius: 48px;
+  --panel: #e3efbf;
+}
+.bakery {
+  --paper: #fff7eb;
+  --ink: #582419;
+  --accent: #922e19;
+  --button: #fff9eb;
+  --radius: 6px;
+  --panel: #f9e4ce;
+}
+a,
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  transition:
+    transform 0.22s,
+    background-color 0.25s,
+    opacity 0.25s;
+}
+button:active,
+a:active {
+  transform: scale(0.96);
+}
+:focus-visible {
+  outline: 3px solid #288ee7;
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+.logo {
+  font:
+    normal clamp(40px, 5vw, 84px)/1.02 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+h1 {
+  font-size: clamp(55px, 7.5vw, 120px);
+}
+h3 {
+  font-size: clamp(24px, 2.2vw, 36px);
+  letter-spacing: -0.03em;
+}
+p {
+  max-width: 44ch;
+}
+small,
+.tag {
+  font: bold 12px/1.45 Arial;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.tag {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+header,
+nav,
+.row,
+footer,
+.controls,
+.tabs,
+.item,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+header,
+footer,
+.row,
+.item {
+  justify-content: space-between;
+}
+header {
+  position: relative;
+  z-index: 3;
+  padding: 21px 6%;
+  gap: 14px;
+}
+nav {
+  font-size: 15px;
+  gap: 2.5vw;
+}
+nav a:hover,
+footer a:hover {
+  opacity: 0.68;
+}
+.logo {
+  font-size: clamp(27px, 3vw, 45px);
+  white-space: nowrap;
+}
+.btn,
+.tabs button,
+.qty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--button);
+  font: bold 15px/1.1 Arial;
+  padding: 17px 25px;
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+.btn:hover,
+.qty:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.13);
+}
+.btn:active,
+.qty:active {
+  transform: scale(0.96);
+}
+.outline,
+.tabs button {
+  background: none;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+.tabs {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tabs button {
+  padding: 11px 18px;
+  font-size: 14px;
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--button);
+  border-color: var(--accent);
+}
+
+/* Three-by-three food photo sheet. Each tile is positioned by its row and column. */
+.photo {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  background: var(--panel);
+  aspect-ratio: 1;
+  width: 100%;
+}
+.photo:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 102%;
+  height: 102%;
+  width: max(102cqw, 102cqh);
+  height: max(102cqw, 102cqh);
+  transform: translate(-50%, -50%);
+  background-image: url(../images/demo-photos.png);
+  background-size: 300% 300%;
+  background-position: var(--x) var(--y);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.photo:hover:before {
+  transform: translate(-50%, -50%) scale(1.055);
+}
+section,
+footer {
+  padding: clamp(55px, 7vw, 120px) 7%;
+}
+.row {
+  margin-bottom: 38px;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+.copy p,
+.intro p {
+  margin: 24px 0 32px;
+}
+.copy p {
+  max-width: 46ch;
+}
+.tools {
+  gap: 10px;
+}
+.toggle {
+  display: none;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.cards .photo {
+  aspect-ratio: 1.22;
+  border-radius: 14px;
+}
+.cards h3 {
+  margin: 22px 0 9px;
+}
+.cards p,
+.item p {
+  font-size: 15px;
+  opacity: 0.82;
+}
+.cards .item {
+  margin-top: 18px;
+}
+.qty {
+  padding: 10px 16px;
+  font-size: 14px;
+}
+.controls {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.item {
+  gap: 12px;
+}
+.item strong {
+  white-space: nowrap;
+}
+.list .item {
+  padding: 24px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+}
+.list h3 {
+  margin-bottom: 8px;
+}
+.story {
+  background: var(--panel);
+}
+.story .photo {
+  aspect-ratio: 1.12;
+}
+.visit {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.visit h3 {
+  margin-bottom: 12px;
+}
+.visit p {
+  font-size: 16px;
+}
+footer {
+  border-top: 1px solid #8885;
+  font-size: 14px;
+  padding-block: 28px;
+}
+footer p {
+  max-width: none;
+}
+.hours {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Ember & Oak */
+.restaurant header {
+  background: #151512;
+  border-bottom: 1px solid #d5ae6b66;
+  color: var(--accent);
+}
+.restaurant nav {
+  color: var(--ink);
+}
+.restaurant .btn,
+.restaurant nav {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.restaurant .logo {
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  font-size: clamp(21px, 2.3vw, 34px);
+}
+.restaurant .intro {
+  position: relative;
+  padding: 0;
+  min-height: clamp(580px, 49vw, 840px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #0e0d09;
+  overflow: hidden;
+}
+.restaurant .intro .photo {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  height: 100%;
+  opacity: 0.59;
+}
+.restaurant .intro .photo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0004, #0001 38%, #0a0706b5);
+}
+.center {
+  position: relative;
+  padding: 45px 6%;
+}
+.restaurant .center .tag {
+  color: #ffda99;
+}
+.center .controls {
+  justify-content: center;
+  margin-top: 36px;
+  gap: 16px;
+}
+.restaurant h1 {
+  font-size: clamp(68px, 9.2vw, 148px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+.restaurant h1 i {
+  color: #f0cd9c;
+}
+.restaurant .list .item {
+  border-color: #ccb08255;
+}
+.restaurant .list h3 {
+  font-size: 26px;
+}
+.restaurant .story .photo {
+  aspect-ratio: 1;
+}
+.restaurant #shop .photo {
+  aspect-ratio: 0.85;
+}
+.restaurant .visit {
+  background: #10100f;
+}
+.restaurant .tabs button {
+  font-size: 13px;
+}
+.restaurant .tabs {
+  margin: 30px 0 8px;
+}
+
+/* Fieldday */
+.market h1,
+.market h2,
+.market h3,
+.market .logo {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.065em;
+}
+.market .logo {
+  font-size: 39px;
+}
+.notice {
+  background: var(--accent);
+  color: var(--button);
+  text-align: center;
+  padding: 9px;
+  font-size: 14px;
+}
+.market .intro {
+  background: #e6f3aa;
+  padding: 0;
+  gap: 0;
+}
+.market .intro .copy {
+  padding: 12% 7% 12% 13%;
+}
+.market h1 {
+  font-size: clamp(60px, 7.1vw, 130px);
+  line-height: 0.94;
+}
+.market .intro .photo {
+  height: 100%;
+  min-height: 40vw;
+  aspect-ratio: auto;
+}
+.market .story .photo {
+  border-radius: 50% 50% 8px 8px;
+}
+.market .cards h3 {
+  font-size: 27px;
+  letter-spacing: -0.04em;
+}
+.market .tabs {
+  margin-bottom: 28px;
+}
+
+/* Butterfold */
+.bakery .logo {
+  font-style: italic;
+  font-weight: bold;
+  color: var(--accent);
+  font-size: 42px;
+}
+.bakery header {
+  border-bottom: 1px solid #a6553d44;
+}
+.bakery .intro {
+  padding-block: 5vw 7vw;
+  text-align: center;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 6%;
+}
+.bakery .intro .photo {
+  border-radius: 50% 50% 5px 5px;
+  aspect-ratio: 0.96;
+}
+.bakery h1 {
+  font-size: clamp(56px, 6.7vw, 120px);
+  line-height: 0.97;
+}
+.bakery h1 i {
+  color: var(--accent);
+}
+.bakery .intro p {
+  margin-inline: auto;
+  max-width: 33ch;
+}
+.bakery #shop {
+  background: var(--panel);
+}
+.bakery .tabs {
+  justify-content: center;
+  margin: 30px 0;
+}
+.bakery #shop > h2 {
+  text-align: center;
+}
+.bakery .story {
+  background: none;
+}
+.bakery .visit {
+  background: var(--accent);
+  color: var(--button);
+}
+.bakery .visit .tag {
+  color: inherit;
+}
+.bakery .cards .photo {
+  border-radius: 0;
+}
+.bakery .cards article:last-child .photo {
+  border-radius: 50% 50% 0 0;
+}
+
+/* Basket and booking dialogs */
+dialog {
+  width: min(460px, 93vw);
+  max-height: 90dvh;
+  color: inherit;
+  border: none;
+  padding: 30px;
+  background: var(--paper);
+  border-radius: 12px;
+}
+dialog[open] {
+  animation: appear 0.28s ease-out;
+}
+dialog::backdrop {
+  background: #0a0707aa;
+  backdrop-filter: blur(4px);
+}
+dialog h2 {
+  font-size: 38px;
+  margin: 0 34px 18px 0;
+}
+dialog p {
+  font-size: 15px;
+  margin: 14px 0;
+}
+dialog .item {
+  padding: 14px 0;
+  border-bottom: 1px solid #8885;
+}
+dialog .btn {
+  width: 100%;
+  margin-top: 15px;
+}
+dialog label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 16px 0 4px;
+}
+dialog input,
+dialog select {
+  display: block;
+  margin-top: 6px;
+  font: 16px Arial;
+  padding: 12px;
+  width: 100%;
+  border-radius: 5px;
+  border: 1px solid #999;
+}
+dialog .qty {
+  padding: 8px 12px;
+}
+.close {
+  float: right;
+  font-size: 28px;
+  line-height: 1;
+}
+.float {
+  position: fixed;
+  bottom: 22px;
+  right: 5%;
+  z-index: 2;
+  box-shadow: 0 6px 30px #0003;
+}
+.float[hidden] {
+  display: none;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+.intro .copy,
+.center {
+  animation: appear 0.65s ease-out;
+}
+@media (max-width: 980px) {
+  .restaurant #shop {
+    grid-template-columns: 1fr;
+  }
+  .restaurant #shop .photo {
+    display: none;
+  }
+  .restaurant #shop {
+    gap: 0;
+  }
+  header {
+    padding-inline: 4%;
+  }
+  nav {
+    gap: 16px;
+  }
+  .row {
+    align-items: start;
+    flex-direction: column;
+  }
+  .cards {
+    gap: 15px;
+  }
+  .split {
+    gap: 5%;
+  }
+  .tools .btn {
+    padding: 14px 15px;
+  }
+}
+@media (max-width: 800px) {
+  .toggle {
+    display: block;
+    font-size: 23px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 22px;
+    background: var(--paper);
+    border-top: 1px solid #8884;
+    box-shadow: 0 12px 16px #0001;
+  }
+  nav.open {
+    display: grid;
+  }
+  header {
+    padding: 17px 5%;
+  }
+  .restaurant .logo {
+    font-size: clamp(16px, 5vw, 25px);
+  }
+  .restaurant .tools .btn {
+    font-size: 10px;
+    padding: 13px 10px;
+  }
+  .bakery .logo,
+  .market .logo {
+    font-size: 32px;
+  }
+  .split,
+  .bakery .intro,
+  .visit,
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .market .intro .copy {
+    padding: 48px 7%;
+  }
+  .market .intro .photo {
+    height: 68vw;
+  }
+  .bakery .intro {
+    padding-block: 40px;
+  }
+  .bakery .intro .photo {
+    order: 2;
+    aspect-ratio: 1.16;
+  }
+  .cards .photo {
+    aspect-ratio: 1.45;
+  }
+  .restaurant .intro {
+    min-height: 560px;
+  }
+  .restaurant h1 {
+    font-size: clamp(50px, 12vw, 88px);
+  }
+  .center .controls {
+    gap: 8px;
+  }
+  .center .btn {
+    padding: 14px;
+    font-size: 11px;
+  }
+  .tabs button {
+    padding: 10px 13px;
+  }
+  .story .photo {
+    order: 2;
+  }
+  .visit {
+    gap: 25px;
+  }
+  footer {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  .cards .item {
+    margin-top: 10px;
+  }
+  .cards h3 {
+    margin-top: 14px;
+  }
+  .market .notice {
+    font-size: 12px;
+  }
+  dialog {
+    padding: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  :before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

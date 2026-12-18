@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fieldday | Shop produce</title>
+    <link rel="stylesheet" href="../assets/css/demos.css" />
+  </head>
+  <body class="market">
+    <div class="notice">Free market pickup every day &nbsp; · &nbsp; 9 am to 5 pm</div>
+    <header id="top">
+      <a class="logo" href="#top">Fieldday</a>
+      <nav>
+        <a href="#shop">Shop produce</a>
+        <a href="#story">Farm boxes</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="tools">
+        <button class="btn action">Basket (0)</button>
+        <button class="toggle" aria-label="Navigation" aria-expanded="false">☰</button>
+      </div>
+    </header>
+    <main>
+      <section class="intro split">
+        <div class="copy">
+          <span class="tag">Fieldday fresh market</span>
+          <h1>
+            Just in from
+            <br />
+            the farm.
+          </h1>
+          <p>
+            Shop the morning harvest from nearby growers. We’ll pack your basket for pickup
+            at the stand.
+          </p>
+          <a class="btn" href="#shop">Shop the harvest</a>
+        </div>
+        <div
+          role="img"
+          aria-label="Farm stand"
+          class="photo"
+          style="--x: 0%; --y: 50%"
+        ></div>
+      </section>
+      <section id="shop" class="">
+        <h2>At the stand</h2>
+        <div class="tabs">
+          <button aria-pressed="true">All produce</button>
+          <button aria-pressed="false">Vegetables</button>
+          <button aria-pressed="false">Fruit</button>
+          <button aria-pressed="false">Boxes</button>
+        </div>
+        <div id="items" class="cards"></div>
+      </section>
+      <section id="story" class="story split">
+        <div class="copy">
+          <span class="tag">Farm boxes</span>
+          <h2>A week’s worth of produce.</h2>
+          <p>
+            Our growers pack each box with whatever is ripe. Expect tender greens, roots for
+            roasting and something to slice straight into a salad. Pick one box or take two
+            home for the week.
+          </p>
+          <a id="shortcut" class="btn" href="#shop">Shop farm boxes</a>
+        </div>
+        <div
+          role="img"
+          aria-label="Farm stand"
+          class="photo"
+          style="--x: 0%; --y: 50%"
+        ></div>
+      </section>
+      <section id="visit" class="visit">
+        <h2>Find the stand</h2>
+        <div>
+          <h3>Fieldday</h3>
+          <p>
+            16 Harvest Square
+            <br />
+            Portland, OR
+          </p>
+        </div>
+        <div class="hours">
+          <h3>Market hours</h3>
+          Daily &nbsp; 8 am – 6 pm
+          <br />
+          Pickup from 9 am to 5 pm
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#top">Back to top</a>
+      <p>Local Pixel Works portfolio demo · Fictional business and location</p>
+    </footer>
+    <button class="float btn action" hidden>View basket</button>
+    <dialog aria-labelledby="heading">
+      <button class="close" aria-label="Close">×</button>
+      <div id="panel"></div>
+    </dialog>
+    <script src="../assets/data/market.js"></script>
+    <script src="../assets/js/demos.js"></script>
+  </body>
+</html>
